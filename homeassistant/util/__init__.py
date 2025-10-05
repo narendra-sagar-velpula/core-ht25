@@ -57,10 +57,16 @@ def repr_helper(inp: Any) -> str:
 
     return str(inp)
 
+from typing import TypeVar, Callable, Any, Optional
 
-def convert[_T, _U](
-    value: _T | None, to_type: Callable[[_T], _U], default: _U | None = None
-) -> _U | None:
+_T = TypeVar("_T")
+_U = TypeVar("_U")
+
+def convert(
+    value: Optional[_T],
+    to_type: Callable[[_T], _U],
+    default: Optional[_U] = None
+) -> Optional[_U]:
     """Convert value to to_type, returns default if fails."""
     try:
         return default if value is None else to_type(value)

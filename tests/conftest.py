@@ -1,6 +1,8 @@
 """Set up some common test helper things."""
 
 from __future__ import annotations
+from typing import Callable, Coroutine, TypeVar, ParamSpec
+
 
 import asyncio
 from collections.abc import AsyncGenerator, Callable, Coroutine, Generator
@@ -211,7 +213,10 @@ def pytest_runtest_setup() -> None:
         )
 
 
-def check_real[**_P, _R](func: Callable[_P, Coroutine[Any, Any, _R]]):
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
+
+def check_real(func: Callable[_P, Coroutine[Any, Any, _R]]):
     """Force a function to require a keyword _test_real to be passed in."""
 
     @functools.wraps(func)
