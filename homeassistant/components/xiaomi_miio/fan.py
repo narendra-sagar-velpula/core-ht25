@@ -1,6 +1,6 @@
 """Support for Xiaomi Mi Air Purifier and Xiaomi Mi Air Humidifier."""
 
-from _future_ import annotations
+from __future__ import annotations
 
 from abc import abstractmethod
 import asyncio
@@ -8,6 +8,7 @@ import logging
 import math
 from typing import Any
 
+# declaring error message constants
 ERR_OPERATION_MODE = "Setting operation mode of the miio device failed."
 
 from miio import Device as MiioDevice
@@ -99,7 +100,7 @@ from .const import (
 from .entity import XiaomiCoordinatedMiioEntity
 from .typing import ServiceMethodDetails, XiaomiMiioConfigEntry
 
-LOGGER = logging.getLogger(name_)
+_LOGGER = logging.getLogger(__name__)
 
 DATA_KEY = "fan.xiaomi_miio"
 
@@ -307,7 +308,7 @@ class XiaomiGenericDevice(
     _attr_name = None
     _attr_preset_modes: list[str]
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -315,7 +316,7 @@ class XiaomiGenericDevice(
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize the generic Xiaomi device."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
 
         self._available_attributes: dict[str, Any] = {}
         self._mode: str | None = None
@@ -413,7 +414,7 @@ class XiaomiAirPurifier(XiaomiGenericAirPurifier):
 
     REVERSE_SPEED_MODE_MAPPING = {v: k for k, v in SPEED_MODE_MAPPING.items()}
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -421,7 +422,7 @@ class XiaomiAirPurifier(XiaomiGenericAirPurifier):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize the plug switch."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
 
         if self._model == MODEL_AIRPURIFIER_PRO:
             self._device_features = FEATURE_FLAGS_AIRPURIFIER_PRO
@@ -611,7 +612,7 @@ class XiaomiAirPurifierMiot(XiaomiAirPurifier):
 class XiaomiAirPurifierMB4(XiaomiGenericAirPurifier):
     """Representation of a Xiaomi Air Purifier MB4."""
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -619,7 +620,7 @@ class XiaomiAirPurifierMB4(XiaomiGenericAirPurifier):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize Air Purifier MB4."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
 
         self._device_features = FEATURE_FLAGS_AIRPURIFIER_3C
         self._attr_preset_modes = PRESET_MODES_AIRPURIFIER_3C
@@ -720,7 +721,7 @@ class XiaomiAirFresh(XiaomiGenericAirPurifier):
         "Interval": AirfreshOperationMode.Interval,
     }
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -728,7 +729,7 @@ class XiaomiAirFresh(XiaomiGenericAirPurifier):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize the miio device."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
 
         self._device_features = FEATURE_FLAGS_AIRFRESH
         self._available_attributes = AVAILABLE_ATTRIBUTES_AIRFRESH
@@ -824,7 +825,7 @@ class XiaomiAirFresh(XiaomiGenericAirPurifier):
 class XiaomiAirFreshA1(XiaomiGenericAirPurifier):
     """Representation of a Xiaomi Air Fresh A1."""
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -832,7 +833,7 @@ class XiaomiAirFreshA1(XiaomiGenericAirPurifier):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize the miio device."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
         self._favorite_speed: int | None = None
         self._device_features = FEATURE_FLAGS_AIRFRESH_A1
         self._attr_preset_modes = PRESET_MODES_AIRFRESH_A1
@@ -905,7 +906,7 @@ class XiaomiAirFreshA1(XiaomiGenericAirPurifier):
 class XiaomiAirFreshT2017(XiaomiAirFreshA1):
     """Representation of a Xiaomi Air Fresh T2017."""
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -913,7 +914,7 @@ class XiaomiAirFreshT2017(XiaomiAirFreshA1):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize the miio device."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
         self._device_features = FEATURE_FLAGS_AIRFRESH_T2017
         self._speed_range = (60, 300)
 
@@ -923,7 +924,7 @@ class XiaomiGenericFan(XiaomiGenericDevice):
 
     _attr_translation_key = "generic_fan"
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -931,7 +932,7 @@ class XiaomiGenericFan(XiaomiGenericDevice):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize the fan."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
 
         if self._model == MODEL_FAN_P5:
             self._device_features = FEATURE_FLAGS_FAN_P5
@@ -994,7 +995,7 @@ class XiaomiGenericFan(XiaomiGenericDevice):
 class XiaomiFan(XiaomiGenericFan):
     """Representation of a Xiaomi Fan."""
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -1002,7 +1003,7 @@ class XiaomiFan(XiaomiGenericFan):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize the fan."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
 
         self._attr_is_on = self.coordinator.data.is_on
         self._attr_oscillating = self.coordinator.data.oscillate
@@ -1089,7 +1090,7 @@ class XiaomiFanP5(XiaomiGenericFan):
 
     coordinator: DataUpdateCoordinator[FanStatusP5]
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -1097,7 +1098,7 @@ class XiaomiFanP5(XiaomiGenericFan):
         coordinator: DataUpdateCoordinator[FanStatusP5],
     ) -> None:
         """Initialize the fan."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
 
         self._attr_is_on = self.coordinator.data.is_on
         self._attr_preset_mode = self.coordinator.data.mode.name
@@ -1215,7 +1216,7 @@ class XiaomiFanZA5(XiaomiFanMiot):
 class XiaomiFan1C(XiaomiFanMiot):
     """Representation of a Xiaomi Fan 1C (Standing Fan 2 Lite)."""
 
-    def _init_(
+    def __init__(
         self,
         device: MiioDevice,
         entry: XiaomiMiioConfigEntry,
@@ -1223,7 +1224,7 @@ class XiaomiFan1C(XiaomiFanMiot):
         coordinator: DataUpdateCoordinator[Any],
     ) -> None:
         """Initialize MIOT fan with speed count."""
-        super()._init_(device, entry, unique_id, coordinator)
+        super().__init__(device, entry, unique_id, coordinator)
         self._attr_speed_count = 3
 
     @callback
